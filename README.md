@@ -74,6 +74,19 @@ echo $response->data->consultationNumber;
 
 If you would rather have an answer than wait for a consultation number when VIES is down, pass `consultationOptional: true`. Where a national register can confirm the number, you get the answer with no `consultationNumber` instead of the `412`.
 
+### Confirmation numbers
+
+Answered checks can carry a `confirmationNumber`: VAT Sense's signed, dated record of the check. Your account's request defaults decide whether you get one; pass `confirmationNumber: true` (or `false`) to choose for one request. Look a record up later, free:
+
+```php
+$answer = $client->validate->check(vatNumber: 'DE100000016', confirmationNumber: true);
+
+$record = $client->confirmations->retrieve($answer->data->confirmationNumber)->data;
+
+echo $record->valid ? 'valid' : 'invalid', ' at ', $record->sourceAnsweredAt, PHP_EOL;
+var_dump($record->intact); // true while the record still matches its signature
+```
+
 ### Check many numbers at once (batches)
 
 A batch checks a list of VAT numbers, as the dashboard's bulk validator does with a file. Batch calls are free and each number checked counts as one request. With a test key the batch is answered from the test numbers and costs nothing.

@@ -154,6 +154,46 @@ class BatchesAndWebhooksTest extends TestCase
         $this->assertSame('VSC-ABC', $result->data?->confirmationNumber);
     }
 
+    public function testValidateSendsConfirmationNumber(): void
+    {
+        [$client, $transporter] = $this->client(['valid' => true, 'confirmation_number' => 'VS-TEST-5DBG-PYSH-WD3E']);
+
+        $client->validate->check(vatNumber: 'DE100000016', confirmationNumber: true);
+
+        parse_str($transporter->getRequests()[0]->getUri()->getQuery(), $query);
+        $this->assertContains($query['confirmation_number'] ?? null, ['1', 'true']);
+    }
+
+    public function testConfirmationsRetrieveReadsTheRecord(): void
+    {
+        [$client, $transporter] = $this->client([
+            'confirmation_number' => 'VS-TEST-5DBG-PYSH-WD3E',
+            'issued_at' => '2026-12-01T10:15:02.418302Z',
+            'test' => true,
+            'kind' => 'vat',
+            'number' => 'DE100000016',
+            'valid' => true,
+            'consultation_number' => null,
+            'source' => 'vies',
+            'key_version' => 1,
+            'format' => 2,
+            'digest' => 'e32b1f3c',
+            'signature' => 'c4lQ',
+            'intact' => true,
+        ]);
+
+        $record = $client->confirmations->retrieve('VS-TEST-5DBG-PYSH-WD3E')->data;
+
+        $request = $transporter->getRequests()[0];
+        $this->assertSame('GET', $request->getMethod());
+        $this->assertSame('/confirmations/VS-TEST-5DBG-PYSH-WD3E', $request->getUri()->getPath());
+        $this->assertSame('VS-TEST-5DBG-PYSH-WD3E', $record->confirmationNumber);
+        $this->assertSame('DE100000016', $record->number);
+        $this->assertTrue($record->valid);
+        $this->assertSame(2, $record->format);
+        $this->assertTrue($record->intact);
+    }
+
     private static function sign(int $timestamp, string $body, string $secret = self::SECRET): string
     {
         return hash_hmac('sha256', $timestamp.'.'.$body, $secret);
