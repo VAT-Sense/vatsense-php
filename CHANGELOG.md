@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/VAT-Sense/vatsense-php/compare/v0.6.1...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#15](https://github.com/VAT-Sense/vatsense-php/issues/15)) ([f643bfa](https://github.com/VAT-Sense/vatsense-php/commit/f643bfa68a700bc6bd8f0abc2d85fa9b7b5234d4))
+
 ## [0.6.1](https://github.com/VAT-Sense/vatsense-php/compare/v0.6.0...v0.6.1) (2026-11-30)
 
 
