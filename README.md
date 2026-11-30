@@ -93,7 +93,7 @@ while (!in_array($client->batches->retrieve($batch->id)->data->status, ['complet
 $after = 0;
 do {
     $page = $client->batches->results($batch->id, after: $after, limit: 1000)->data;
-    foreach ($page->data as $row) {
+    foreach ($page->results as $row) {
         echo $row->vatNumber, ' ', $row->result, ' ', $row->companyName, PHP_EOL;
     }
     $after = $page->nextAfter;

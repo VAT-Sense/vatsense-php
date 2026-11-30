@@ -118,18 +118,18 @@ class BatchesAndWebhooksTest extends TestCase
 
     public function testListAndResults(): void
     {
-        [$client, $transporter] = $this->client(['data' => [$this->batch], 'page' => 2, 'limit' => 10, 'total' => 11, 'has_more' => false]);
+        [$client, $transporter] = $this->client(['object' => 'list', 'batches' => [$this->batch], 'page' => 2, 'limit' => 10, 'total' => 11, 'has_more' => false]);
         $page = $client->batches->list(page: 2, limit: 10);
         parse_str($transporter->getRequests()[0]->getUri()->getQuery(), $query);
         $this->assertSame(['page' => '2', 'limit' => '10'], $query);
         $this->assertSame(11, $page->data->total);
-        $this->assertSame('01JM0000000000000000000000', $page->data->data[0]->id);
+        $this->assertSame('01JM0000000000000000000000', $page->data->batches[0]->id);
 
-        [$client, $transporter] = $this->client(['data' => [['row' => 1, 'vat_number' => 'GB288305674', 'result' => 'valid', 'confirmation_number' => null]], 'has_more' => true, 'next_after' => 1]);
+        [$client, $transporter] = $this->client(['object' => 'list', 'results' => [['row' => 1, 'vat_number' => 'GB288305674', 'result' => 'valid', 'confirmation_number' => null]], 'has_more' => true, 'next_after' => 1]);
         $results = $client->batches->results('01JM0000000000000000000000', after: 0, limit: 1);
         $this->assertTrue($results->data->hasMore);
         $this->assertSame(1, $results->data->nextAfter);
-        $this->assertSame('valid', $results->data->data[0]->result);
+        $this->assertSame('valid', $results->data->results[0]->result);
     }
 
     public function testDeleteAndCsv(): void

@@ -11,8 +11,9 @@ use Vatsense\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-type DataShape = array{
- *   data: array<int,mixed>,
+ *   results: array<int,mixed>,
  *   hasMore: bool,
+ *   object?: string|null,
  *   nextAfter?: int|null,
  * }
  */
@@ -21,9 +22,19 @@ final class Data implements BaseModel
     /** @use SdkModel<DataShape> */
     use SdkModel;
 
-    /** @var list<\Vatsense\Batches\BatchResult> $data */
+    /**
+     * The checked rows, in row order.
+     *
+     * @var list<\Vatsense\Batches\BatchResult> $results
+     */
     #[Required(list: \Vatsense\Batches\BatchResult::class)]
-    public array $data;
+    public array $results;
+
+    /**
+     * Always `list`.
+     */
+    #[Optional(nullable: true)]
+    public ?string $object;
 
     #[Required('has_more')]
     public bool $hasMore;
