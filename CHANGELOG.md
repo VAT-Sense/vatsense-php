@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/VAT-Sense/vatsense-php/compare/v0.6.0...v0.6.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list rows from batches and result rows from results ([#13](https://github.com/VAT-Sense/vatsense-php/issues/13)) ([070062b](https://github.com/VAT-Sense/vatsense-php/commit/070062b19b707347ebd9b44c9210b14b07a77b78))
+
 ## [0.6.0](https://github.com/VAT-Sense/vatsense-php/compare/v0.5.0...v0.6.0) (2026-11-22)
 
 
