@@ -57,6 +57,7 @@ final class ValidateRawService implements ValidateRawContract
      *   matchPostcode?: string,
      *   matchStreet?: string,
      *   consultationOptional?: bool,
+     *   confirmationNumber?: bool,
      * }|ValidateCheckParams $params
      * @param RequestOpts|null $requestOptions
      *
@@ -89,6 +90,7 @@ final class ValidateRawService implements ValidateRawContract
                     'requesterVatNumber' => 'requester_vat_number',
                     'vatNumber' => 'vat_number',
                     'consultationOptional' => 'consultation_optional',
+                    'confirmationNumber' => 'confirmation_number',
                 ],
             ),
             options: $options,

@@ -40,6 +40,7 @@ use Vatsense\Core\Contracts\BaseModel;
  *   matchPostcode?: string|null,
  *   matchStreet?: string|null,
  *   consultationOptional?: bool|null,
+ *   confirmationNumber?: bool|null,
  * }
  */
 final class ValidateCheckParams implements BaseModel
@@ -115,6 +116,13 @@ final class ValidateCheckParams implements BaseModel
     #[Optional]
     public ?bool $consultationOptional;
 
+    /**
+     * `true` to include a `confirmationNumber` in this answer, `false` to leave
+     * it out, whatever the account's request defaults say.
+     */
+    #[Optional]
+    public ?bool $confirmationNumber;
+
     public function __construct()
     {
         $this->initialize();
@@ -135,6 +143,7 @@ final class ValidateCheckParams implements BaseModel
         ?string $matchPostcode = null,
         ?string $matchStreet = null,
         ?bool $consultationOptional = null,
+        ?bool $confirmationNumber = null,
     ): self {
         $self = new self;
 
@@ -147,6 +156,7 @@ final class ValidateCheckParams implements BaseModel
         null !== $matchPostcode && $self['matchPostcode'] = $matchPostcode;
         null !== $matchStreet && $self['matchStreet'] = $matchStreet;
         null !== $consultationOptional && $self['consultationOptional'] = $consultationOptional;
+        null !== $confirmationNumber && $self['confirmationNumber'] = $confirmationNumber;
 
         return $self;
     }
@@ -259,6 +269,18 @@ final class ValidateCheckParams implements BaseModel
     {
         $self = clone $this;
         $self['consultationOptional'] = $consultationOptional;
+
+        return $self;
+    }
+
+    /**
+     * `true` to include a `confirmationNumber` in this answer, `false` to leave
+     * it out, whatever the account's request defaults say.
+     */
+    public function withConfirmationNumber(bool $confirmationNumber): self
+    {
+        $self = clone $this;
+        $self['confirmationNumber'] = $confirmationNumber;
 
         return $self;
     }

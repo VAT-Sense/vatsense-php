@@ -14,6 +14,7 @@ use Vatsense\Services\CurrencyService;
 use Vatsense\Services\InvoiceService;
 use Vatsense\Services\RatesService;
 use Vatsense\Services\BatchesService;
+use Vatsense\Services\ConfirmationsService;
 use Vatsense\Services\SandboxService;
 use Vatsense\Services\UsageService;
 use Vatsense\Services\ValidateService;
@@ -67,6 +68,11 @@ class Client extends BaseClient
      * @api
      */
     public BatchesService $batches;
+
+    /**
+     * @api
+     */
+    public ConfirmationsService $confirmations;
 
     /**
      * @param RequestOpts|null $requestOptions
@@ -136,6 +142,7 @@ class Client extends BaseClient
         $this->usage = new UsageService($this);
         $this->sandbox = new SandboxService($this);
         $this->batches = new BatchesService($this);
+        $this->confirmations = new ConfirmationsService($this);
     }
 
     /**

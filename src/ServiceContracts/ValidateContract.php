@@ -32,6 +32,7 @@ interface ValidateContract
      * @param string $matchPostcode The postcode you hold, looked for in the registered address. Spaces are ignored.
      * @param string $matchStreet The street line you hold, looked for in the registered address.
      * @param bool $consultationOptional With `requesterVatNumber`: answer from a national register, with no `consultationNumber`, when VIES cannot answer, instead of the `412`.
+     * @param bool $confirmationNumber `true` to include a `confirmationNumber`, `false` to leave it out, whatever the account's request defaults say.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -47,5 +48,6 @@ interface ValidateContract
         ?string $matchPostcode = null,
         ?string $matchStreet = null,
         ?bool $consultationOptional = null,
+        ?bool $confirmationNumber = null,
     ): ValidateCheckResponse;
 }
